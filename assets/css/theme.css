@@ -124,6 +124,16 @@
 .theme-green .wave path { fill: var(--to); }
 .theme-green .sec--round-top { border-radius: var(--r-hero) var(--r-hero) 0 0; margin-top: calc(-1 * var(--r-hero)); z-index: 1; }
 
+/* TOPの画面の外の章とフッターの中身は、見える近くに来るまで配置の計算を後回しにする（最初の表示を速くする。見た目は同じ）
+   付ける場所の決まり（付けた箱の外に描いたものは切れ、箱の位置は1px単位に丸まるため）：
+   - 章の箱（背景）には付けない（章の境目に1pxの隙間が出ることがある）
+   - 中に影のあるもの（仕事の章）は、中身の箱ではなくカード1枚ずつに付ける（カード自身の影は切れない）
+   高さは一度描いたら覚える（auto）。まだ描いていないものは、下の高さとして扱う
+   #付きで来たとき・戻る／再読み込み・ページ内のリンクを押したときは使わない（html.cv-off。index.html の head と top.js） */
+html:not(.cv-off) .page-top :is(.about, .work, .env, .entry) > .wrap, html:not(.cv-off) .page-top .entry__card,
+html:not(.cv-off) .page-top .site-footer > .wrap { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+html:not(.cv-off) .page-top .jcard { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+
 /* ---------- 章の色（明るい地＋はっきりした緑） ---------- */
 .theme-green .sec { padding-block: clamp(80px, 12vw, 160px); }
 .theme-green .sec--white { background: #fff; color: var(--ink); }

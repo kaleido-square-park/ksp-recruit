@@ -25,6 +25,12 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/theme.css">
 <script>document.documentElement.classList.add('js');
+// 画面外の配置の後回し（theme.css の content-visibility）は、最初にふつうに開いたときだけ使う。
+// #付きで来たとき・戻る／再読み込みのときは使わない（仮の高さのままだと、止まる位置や戻る位置がずれるため）
+try {
+  var navEntry = performance.getEntriesByType('navigation')[0];
+  if (location.hash || (navEntry && navEntry.type !== 'navigate')) document.documentElement.classList.add('cv-off');
+} catch (e) {}
 // 動きを減らす設定でなければ、最初の描画の前に motion-ok を付ける（ちらつき防止）
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('motion-ok');
@@ -57,8 +63,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <a class="site-logo" href="./">
       <!-- PC：ロゴ全体／スマホ：小さいと「トラインスミス株式会社」が読めないので英字だけの版 -->
       <picture>
-        <source media="(min-width: 900px)" srcset="assets/img/logo/tringsmith-logo.png" width="903" height="237">
-        <img src="assets/img/logo/tringsmith-logo-en.png" width="903" height="154" alt="トラインスミス株式会社">
+        <source media="(min-width: 900px)" srcset="assets/img/logo/tringsmith-logo-427.webp 427w, assets/img/logo/tringsmith-logo-640.webp 640w, assets/img/logo/tringsmith-logo.png 903w" sizes="(min-width: 1181px) 213px, 183px" width="903" height="237">
+        <img src="assets/img/logo/tringsmith-logo-en.png" srcset="assets/img/logo/tringsmith-logo-en-282.webp 282w, assets/img/logo/tringsmith-logo-en-422.webp 422w, assets/img/logo/tringsmith-logo-en.png 903w" sizes="140px" width="903" height="154" alt="トラインスミス株式会社">
       </picture>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -99,7 +105,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   </div>
   <div class="hero-jr__stage">
     <div class="hero-jr__media">
-      <div class="hero-jr__photo"><img src="assets/img/photos/hero-1672.webp" srcset="assets/img/photos/hero-800.webp 800w, assets/img/photos/hero-1672.webp 1672w" sizes="(min-width: 900px) 50vw, 100vw" width="1672" height="933" alt="笑顔で拳を上げる5人の集合写真" fetchpriority="high"></div>
+      <div class="hero-jr__photo"><img src="assets/img/photos/hero-1672.webp" srcset="assets/img/photos/hero-640.webp 640w, assets/img/photos/hero-800.webp 800w, assets/img/photos/hero-1200.webp 1200w, assets/img/photos/hero-1672.webp 1672w" sizes="(min-width: 1714px) calc(53.5vw - 163px), (min-width: 900px) 44vw, (min-width: 400px) calc(92vw - 24px), calc(100vw - 56px)" width="1672" height="933" alt="笑顔で拳を上げる5人の集合写真" fetchpriority="high"></div>
     </div>
     <div class="hero-jr__body">
       <h1 class="hero-jr__title" id="hero-title"><span class="nb">地域や社会に</span><span class="nb"><span class="nb">新しい可能性を</span><span class="nb">生み出す</span></span><span class="nb"><span class="nb">ソーシャル</span><span class="nb">ベンチャー</span></span></h1>
@@ -503,7 +509,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
-      <span class="logo-plate"><img src="assets/img/logo/tringsmith-logo.png" width="903" height="237" alt="トラインスミス株式会社" loading="lazy"></span>
+      <span class="logo-plate"><img src="assets/img/logo/tringsmith-logo.png" srcset="assets/img/logo/tringsmith-logo-427.webp 427w, assets/img/logo/tringsmith-logo-640.webp 640w, assets/img/logo/tringsmith-logo.png 903w" sizes="213px" width="903" height="237" alt="トラインスミス株式会社" loading="lazy"></span>
       <p class="site-footer__copy"><span class="nb">誰もが自分らしく</span><span class="nb">生きられる社会の</span><span class="nb">実現を、</span><span class="nb">あなたと。</span></p>
     </div>
     <div class="site-footer__company">

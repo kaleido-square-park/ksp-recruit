@@ -14,6 +14,13 @@
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
+  // ---------- ページ内のリンク（#…）を押したら、後回しにしていた配置を先に済ませてから動かす ----------
+  // （theme.css の content-visibility。仮の高さのままだと、なめらかなスクロールの止まる位置がずれるため）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]:not([data-tour-open])');
+    if (a && a.hash && a.pathname === location.pathname) root.classList.add('cv-off');
+  }, true);
+
   if (reduce.matches) return; // ここから先は「動きを減らす」でないときだけ
 
   // ---------- スクロールで現れる（カード類だけ。同じ並びの中で少しずつずらす） ----------
